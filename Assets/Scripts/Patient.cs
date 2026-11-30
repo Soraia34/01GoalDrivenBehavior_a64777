@@ -1,21 +1,11 @@
 using UnityEngine;
-using System.Collections.Generic;
-using System.Collections;
 
+public class Patient : GAgent {
 
-public class Patient : GAgent
-{
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+    protected override void Start() {
+
         base.Start();
         SubGoal s1 = new SubGoal("isWaiting", 1, true);
-        goals.Add(s1,3);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        goals.Add(s1, 3);
     }
 }

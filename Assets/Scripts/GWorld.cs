@@ -2,31 +2,34 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 
+public sealed class GWorld { 
 
-public sealed class GWorld 
-{
     private static readonly GWorld instance = new GWorld();
     private static WorldStates world;
+    private static Queue<GameObject> patients;
 
-    static GWorld()
-    {
+    static GWorld() {
+
         world = new WorldStates();
+        patients = new Queue<GameObject>();
     }
 
-    private GWorld()
+    private GWorld() {}
+
+    public void AddPatient(GameObject p)
     {
+        patients.Enqueue(p);
     }
 
-    public static GWorld Instance
+    public GameObject RemovePatient()
     {
-        get
+        if(patients.Count == 0)
         {
-            return instance;
+            return null;
         }
+        return patients.Dequeue();
     }
 
-    public WorldStates GetWorld()
-    {
-        return world;
-    }
+    public static GWorld Instance {  get { return instance; } }
+    public WorldStates GetWorld() {  return world; }
 }
